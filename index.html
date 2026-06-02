@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English → Slovenian Voice Translator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.mic{
+    background:#2196F3;
+    color:white;
+}
+
+.speak{
+    background:#4CAF50;
+    color:white;
+}
+
+textarea{
+    width:100%;
+    min-height:100px;
+    margin-top:10px;
+    padding:10px;
+    font-size:16px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.output{
+    background:#f8f8f8;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+label{
+    font-weight:bold;
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:22px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🇬🇧 ➜ 🇸🇮 Voice Translator</h1>
+
+<button class="mic" onclick="startListening()">
+🎤 Speak English
+</button>
+
+<label>English Text</label>
+<textarea id="englishText"></textarea>
+
+<button onclick="translateText()">
+🌐 Translate
+</button>
+
+<div class="output">
+<label>Slovenian Translation</label>
+<p id="slovenianText">Translation appears here...</p>
+</div>
+
+<div class="output">
+<label>Pronunciation</label>
+<p id="pronunciation">Pronunciation appears here...</p>
+</div>
+
+<button class="speak" onclick="speakSlovenian()">
+🔊 Listen Slovenian
+</button>
+
+</div>
+
+<script>
+
+// Voice Recognition
+function startListening(){
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if(!SpeechRecognition){
+alert("Speech Recognition not supported");
+return;
+}
+
+const recognition = new SpeechRecognition();
+
+recognition.lang = "en-US";
+recognition.start();
+
+recognition.onresult = function(event){
+document.getElementById("englishText").value =
+event.results[0][0].transcript;
+};
+}
+
+// DEMO TRANSLATION
+// Replace with DeepL API later
+function translateText(){
+
+const english =
+document.getElementById("englishText").value;
+
+let slovenian = "";
+let pronunciation = "";
+
+const dictionary = {
+
+"hello":
+["pozdravljeni","pohz-drahv-lyeh-nee"],
+
+"good morning":
+["dobro jutro","doh-broh yoo-troh"],
+
+"how are you":
+["kako ste","kah-koh steh"],
+
+"thank you":
+["hvala","hva-lah"],
+
+"where is the supermarket":
+["kje je supermarket","kyeh yeh soo-per-mar-ket"]
+
+};
+
+const lower = english.toLowerCase();
+
+if(dictionary[lower]){
+slovenian = dictionary[lower][0];
+pronunciation = dictionary[lower][1];
+}else{
+slovenian =
+"(Connect DeepL API for full translation)";
+pronunciation =
+"(Pronunciation unavailable)";
+}
+
+document.getElementById("slovenianText").innerText =
+slovenian;
+
+document.getElementById("pronunciation").innerText =
+pronunciation;
+}
+
+// Text To Speech
+function speakSlovenian(){
+
+const text =
+document.getElementById("slovenianText").innerText;
+
+const utterance =
+new SpeechSynthesisUtterance(text);
+
+utterance.lang = "sl-SI";
+
+speechSynthesis.speak(utterance);
+
+}
+
+</script>
+
+</body>
+</html>
